@@ -1,6 +1,6 @@
 
-const API_URL = "http://localhost:3000/api/produtos";
-
+const API_URL = "https://ff-imports.onrender.com/produtos";
+const API_ORIGEM = "https://ff-imports.onrender.com";
 const containerProdutos = document.querySelector(".produtos-container");
 const mensagemSemResultados = document.getElementById("sem-resultados");
 
@@ -35,7 +35,9 @@ function criarCardProduto(produto) {
     if (imagem) {
         const img = document.createElement("img");
 
-        img.src = `http://localhost:3000${imagem.url_imagem}`;
+        img.src = imagem.url_imagem.startsWith("http")
+            ? imagem.url_imagem
+            : `${API_ORIGEM}${imagem.url_imagem}`;
         img.alt = produto.nome;
 
         card.appendChild(img);
@@ -91,8 +93,8 @@ function criarCardProduto(produto) {
 // (Smartphones e Apple).
 // Fica dentro de um bloco para não conflitar com outros nomes da página.
 {
-    const API_CATALOGO = "http://localhost:3000/api";
-
+    const API_CATALOGO = "https://ff-imports.onrender.com/api";
+    
     const containerFiltros = document.querySelector(".filtros-container");
     const opcoesPorGrupo = {
         categoria: document.getElementById("filtros-categoria"),

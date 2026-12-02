@@ -1,5 +1,5 @@
-const API_BASE = "http://localhost:3000/api";
-const API_ORIGEM = "http://localhost:3000";
+const API_BASE = "https://ff-imports.onrender.com/api";
+const API_ORIGEM = "https://ff-imports.onrender.com";
 const TOKEN_KEY = "ff_admin_token";
 const USER_KEY = "ff_admin_user";
 

@@ -1,5 +1,5 @@
-const API_URL = "http://localhost:3000/api/produtos";
-const API_ORIGEM = "http://localhost:3000";
+const API_URL = "https://ff-imports.onrender.com/api/produtos";
+const API_ORIGEM = "https://ff-imports.onrender.com";
 
 const carrossel = document.getElementById("carrossel-produtos");
 
