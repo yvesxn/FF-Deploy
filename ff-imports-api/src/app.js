@@ -8,13 +8,7 @@ import path from "node:path";
 
 const app = express();
 
-app.use(cors({
-    origin: [
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-        process.env.FRONTEND_URL || "*"
-    ]
-}));
+app.use(cors());
 
 app.use(express.json());
 
