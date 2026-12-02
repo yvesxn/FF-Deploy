@@ -5,11 +5,14 @@ import imagemProdutoRoutes from "./routes/imagemProdutoRoutes.js";
 import catalogoRoutes from "./routes/catalogoRoutes.js";
 import cors from "cors";
 import path from "node:path";
+import fs from "node:fs";
 
 const app = express();
 
-app.use(cors());
+// Garante que as pastas de upload existam no servidor (Render)
+fs.mkdirSync(path.resolve("uploads", "produtos"), { recursive: true });
 
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {

@@ -1,5 +1,5 @@
 
-const API_URL = "https://ff-imports.onrender.com/produtos";
+const API_URL = "https://ff-imports.onrender.com/api/produtos";
 const API_ORIGEM = "https://ff-imports.onrender.com";
 const containerProdutos = document.querySelector(".produtos-container");
 const mensagemSemResultados = document.getElementById("sem-resultados");
@@ -94,7 +94,7 @@ function criarCardProduto(produto) {
 // Fica dentro de um bloco para não conflitar com outros nomes da página.
 {
     const API_CATALOGO = "https://ff-imports.onrender.com/api";
-    
+
     const containerFiltros = document.querySelector(".filtros-container");
     const opcoesPorGrupo = {
         categoria: document.getElementById("filtros-categoria"),
