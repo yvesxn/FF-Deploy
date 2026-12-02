@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - F&F Imports</title>
+    <link rel="stylesheet" href="./css/style-novo-produto.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="icon-box-admin">
+                    <span class="grid-icon">⊞</span>
+                </div>
+                <div class="header-text">
+                    <h3 id="admin-nome">Admin</h3>
+                    <p>Gerenciar produtos</p>
+                </div>
+            </div>
+
+            <nav class="menu" aria-label="Menu administrativo">
+                <button type="button" class="menu-item active" id="menu-produtos">
+                    <span class="icon">📦</span> Produtos
+                </button>
+                <button type="button" class="menu-item" id="menu-categorias">
+                    <span class="icon">▦</span> Categorias
+                </button>
+                <button type="button" class="menu-item" id="menu-marcas">
+                    <span class="icon">🏷️</span> Marcas
+                </button>
+                <button type="button" class="menu-item" id="menu-lixeira">
+                    <span class="icon">🗑️</span> Lixeira
+                </button>
+                <a class="menu-item menu-link-site" href="index.html">
+                    <span class="icon">🌐</span> Ver Loja
+                </a>
+                <button type="button" class="menu-item menu-logout" id="menu-sair">
+                    <span class="icon">↪</span> Sair
+                </button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <p id="admin-feedback" class="admin-feedback" role="status" aria-live="polite" hidden></p>
+
+            <section id="view-list">
+                <header class="content-title">
+                    <h1>Produtos</h1>
+                    <p id="status-text">Carregando produtos...</p>
+                </header>
+                <div id="products-container" class="products-list"></div>
+                <button type="button" id="fab-add-product" class="fab-add-product" aria-label="Adicionar produto">
+                    <span aria-hidden="true">＋</span>
+                    <span>Adicionar produto</span>
+                </button>
+            </section>
+
+            <section id="view-form" class="hidden">
+                <header class="content-title">
+                    <h1 id="form-titulo">Novo Produto</h1>
+                    <p id="form-subtitulo">Preencha as informações e adicione a imagem do item</p>
+                </header>
+
+                <form id="cadastro-form" class="cadastro-form">
+                    <div class="form-group">
+                        <span class="form-label">Imagem do Produto</span>
+                        <label for="input-foto" class="image-upload-box" id="area-upload">
+                            <img id="preview-img" src="" alt="Prévia do produto">
+                            <div class="upload-content" id="upload-content">
+                                <span class="upload-icon">🖼️</span>
+                                <p id="texto-upload">Clique para selecionar uma foto</p>
+                            </div>
+                            <input type="file" id="input-foto" accept="image/jpeg,image/png,image/webp" hidden>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nome-prod">Nome do Produto *</label>
+                        <input type="text" id="nome-prod" placeholder="Ex: iPhone 15 Plus 128GB" maxlength="150" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoria-prod">Categoria *</label>
+                            <select id="categoria-prod" required>
+                                <option value="">Carregando categorias...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="marca-prod">Marca *</label>
+                            <select id="marca-prod" required>
+                                <option value="">Carregando marcas...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preco-prod">Preço (R$) *</label>
+                            <input type="text" id="preco-prod" placeholder="0,00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="disponivel-prod">Disponibilidade</label>
+                            <select id="disponivel-prod">
+                                <option value="true" selected>Disponível</option>
+                                <option value="false">Indisponível</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="desc-prod">Descrição</label>
+                        <small class="form-hint" id="desc-dica">
+                            No site, a <strong>primeira frase</strong> aparece ao lado da foto, como resumo.
+                            O texto completo aparece na seção "Descrição do produto". Comece com uma frase curta que apresente o produto.
+                        </small>
+                        <textarea id="desc-prod" aria-describedby="desc-dica" placeholder="Ex: iPhone 15 Plus com tela de 6,7 polegadas e câmera de 48MP.&#10;&#10;Detalhes sobre o produto, estado, garantia, o que vem na caixa..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="espec-prod">Especificações Técnicas</label>
+                        <small class="form-hint" id="espec-dica">
+                            Aparece na <strong>Ficha técnica</strong> do site. Coloque <strong>uma especificação por linha</strong>.
+                            Use "Nome: valor" para destacar o nome (ex: Memória: 128GB).
+                        </small>
+                        <textarea id="espec-prod" class="espec-textarea" aria-describedby="espec-dica" placeholder="Memória: 128GB&#10;RAM: 6GB&#10;Tela: 6,7 polegadas&#10;Câmera: dupla 48MP"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="save-product">Cadastrar produto</button>
+                        <button type="button" class="btn-cancel hidden" id="cancel-edit">Cancelar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="view-categories" class="hidden">
+                <header class="content-title">
+                    <h1>Categorias</h1>
+                    <p>Cadastre e consulte as categorias dos produtos.</p>
+                </header>
+                <form id="categoria-form" class="cadastro-form catalog-form">
+                    <div class="form-group">
+                        <label for="categoria-nome">Nome da categoria *</label>
+                        <input type="text" id="categoria-nome" maxlength="100" placeholder="Ex: Smartphones" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria-descricao">Descrição</label>
+                        <textarea id="categoria-descricao" placeholder="Descreva esta categoria (opcional)"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="save-category">Cadastrar categoria</button>
+                </form>
+                <h2 class="catalog-list-title">Categorias cadastradas</h2>
+                <ul id="categories-container" class="catalog-list"></ul>
+            </section>
+
+            <section id="view-brands" class="hidden">
+                <header class="content-title">
+                    <h1>Marcas</h1>
+                    <p>Cadastre e consulte as marcas dos produtos.</p>
+                </header>
+                <form id="marca-form" class="cadastro-form catalog-form">
+                    <div class="form-group">
+                        <label for="marca-nome">Nome da marca *</label>
+                        <input type="text" id="marca-nome" maxlength="100" placeholder="Ex: Apple" required>
+                    </div>
+                    <button type="submit" class="btn-submit" id="save-brand">Cadastrar marca</button>
+                </form>
+                <h2 class="catalog-list-title">Marcas cadastradas</h2>
+                <ul id="brands-container" class="catalog-list"></ul>
+            </section>
+
+            <section id="view-trash" class="hidden">
+                <header class="content-title">
+                    <h1>Lixeira</h1>
+                    <p id="trash-status">Carregando produtos excluídos...</p>
+                </header>
+                <p class="trash-aviso">
+                    Produtos excluídos ficam aqui por 10 dias e podem ser recuperados.
+                    Depois desse prazo, são apagados definitivamente de forma automática.
+                </p>
+                <div id="trash-container" class="products-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./js/script-novo-produto.js"></script>
+</body>
+</html>

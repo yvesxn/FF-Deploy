@@ -1,0 +1,300 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --input-bg: #2d2d2d;
+    --primary-green: #2ecc71;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Posicionamento da Logo */
+.logo-container {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+}
+
+.main-logo {
+    height: 35px; /* Ajuste a altura conforme necessário para sua logo */
+    width: auto;
+    display: block;
+}
+
+/* Estrutura Central */
+.login-wrapper {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.icon-box {
+    background-color: rgba(46, 204, 113, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+}
+
+.exit-icon {
+    color: var(--primary-green);
+    font-size: 20px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+/* Card de Login */
+.login-card {
+    background-color: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.input-group input {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    border: 1px solid transparent;
+    transition: border 0.3s;
+}
+
+.input-group input:focus {
+    border: 1px solid var(--primary-green);
+}
+
+.input-group input::placeholder {
+    color: #777;
+}
+
+.forgot-password {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-size: 13px;
+    text-align: left;
+    margin-top: -10px;
+    transition: opacity 0.2s;
+}
+
+.forgot-password:hover {
+    opacity: 0.8;
+}
+
+.btn-entrar {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-entrar:hover {
+    background-color: #27ae60;
+    filter: brightness(1.1);
+}
+
+.btn-entrar:active {
+    transform: scale(0.98);
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+
+    z-index: 9999;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 35px 25px;
+
+    background-color: #fff;
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+    animation: modalEntrada 0.25s ease;
+}
+
+.modal-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Modal de erro */
+
+.modal.erro .modal-icon {
+    color: #c0392b;
+    background-color: #fdecea;
+}
+
+.modal.erro .modal-button {
+    background-color: #c0392b;
+}
+
+/* Modal de preenchimento */
+
+.modal.preenchimento .modal-icon {
+    color: #d99000;
+    background-color: #fff4d6;
+}
+
+.modal.preenchimento .modal-button {
+    background-color: #d99000;
+}
+
+/* Modal de sucesso */
+
+.modal.sucesso .modal-icon {
+    color: #218838;
+    background-color: #e5f6e9;
+}
+
+.modal.sucesso .modal-button {
+    background-color: #218838;
+}
+
+/* Modal informativo */
+
+.modal.info .modal-icon {
+    color: #496a81;
+    background-color: #e8f1f7;
+}
+
+.modal.info .modal-button {
+    background-color: #496a81;
+}
+
+/* Título */
+
+.modal h2 {
+    margin-bottom: 12px;
+
+    font-size: 1.4rem;
+    color: #252d32;
+}
+
+/* Mensagem */
+
+.modal p {
+    margin-bottom: 25px;
+
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Botão */
+
+.modal-button {
+    width: 100%;
+    padding: 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    color: #fff;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s;
+}
+
+.modal-button:hover {
+    opacity: 0.85;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+    .modal {
+        padding: 28px 20px;
+    }
+}
